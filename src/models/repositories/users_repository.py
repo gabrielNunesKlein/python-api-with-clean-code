@@ -6,7 +6,7 @@ class UsersRepository(UsersRepositoryInterface):
     def __init__(self, db_conn_handler: DbConnectionHandler) -> None:
         self.__db_conn_handler = db_conn_handler
 
-    def inser_user(self, person_name: str, age: int, height: float) -> None:
+    def insert_user(self, person_name: str, age: int, height: float) -> None:
         with self.__db_conn_handler as database:
             try:
                 new_user = Users(

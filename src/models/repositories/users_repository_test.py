@@ -9,7 +9,7 @@ def test_users_repository():
     age = 55
     height = 1.50
 
-    users_repo.inser_user(person_name, age, height)
+    users_repo.insert_user(person_name, age, height)
     users = users_repo.select_user(person_name)
     
     assert isinstance(users, list)

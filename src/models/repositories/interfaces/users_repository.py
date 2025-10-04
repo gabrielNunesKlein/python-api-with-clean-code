@@ -4,7 +4,7 @@ from src.models.entities.users import Users
 class UsersRepositoryInterface(ABC):
 
     @abstractmethod
-    def inser_user(self, person_name: str, age: int, height: float) -> None:
+    def insert_user(self, person_name: str, age: int, height: float) -> None:
         pass
 
     @abstractmethod
