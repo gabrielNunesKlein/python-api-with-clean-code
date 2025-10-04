@@ -55,4 +55,3 @@ def test_insert_new_user_with_error():
         user_creator.insert_new_user("something", 33, 1.11)
 
     assert str(ex_info.value) == "Usuário Ja cadastrado!"
-
