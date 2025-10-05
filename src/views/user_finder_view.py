@@ -1,4 +1,5 @@
 from src.controllers.interfaces.user_finder import UserFinderInterface
+from src.errors.error_handler import error_handler
 from .http_types.http_request import HttpRequest
 from .http_types.http_response import HttpResponse
 
@@ -19,7 +20,4 @@ class UserFinderView:
             )
 
         except Exception as exception:
-            return HttpResponse(
-                body={"error": str(exception) },
-                status_code=500
-            )
+            return error_handler(exception)

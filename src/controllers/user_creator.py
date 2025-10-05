@@ -1,4 +1,5 @@
 from src.models.repositories.interfaces.users_repository import UsersRepositoryInterface
+from src.errors.error_types.http_bad_request import HttpBadRequest
 from .interfaces.user_creator import UserCreatorInterface
 
 class UserCreator(UserCreatorInterface):
@@ -16,7 +17,7 @@ class UserCreator(UserCreatorInterface):
         if (not select_users or len(select_users) == 0): 
             return
 
-        raise Exception("Usuário Ja cadastrado!")
+        raise HttpBadRequest("Usuário Ja cadastrado!")
 
     def __create_new_user(self, person_name: str, age: int, height: float) -> None:
         self.__users_repository.insert_user(person_name, age, height)
